@@ -1,0 +1,20 @@
+[package]
+name = "inno-data"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+repository = "https://github.com/centrevilletech/inno-data"
+homepage = "https://joshlambert.xyz/"
+authors = ["Josh Lambert"]
+license = "GPL-3.0-only"
+description = "Read-only inspection and selective data recovery for legacy Inno Setup packages"
+
+[dependencies]
+crc32fast = "1.5"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+lzma-rust2 = { version = "0.26", default-features = false, features = ["std"] }
+md-5 = "0.10"
+sha1 = "0.10"
+
+[workspace]

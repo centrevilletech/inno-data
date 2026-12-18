@@ -1,0 +1,22 @@
+name: Rust tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - name: Extended round trips
+        if: runner.os == 'Linux'
+        env:
+          INNO_DATA_RANDOM_CASES: '10000'
+        run: cargo test --release --locked randomized::package_round_trips
